@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shital Sharad Shelke | Software Engineering & AI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #040711;
+      --bg-card: rgba(13, 20, 38, 0.72);
+      --bg-card-solid: #0d1426;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent-pink: #f472b6;
+      --emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 25%, rgba(129, 140, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.08), transparent 45%),
+        linear-gradient(rgba(4, 7, 17, 0.85), rgba(4, 7, 17, 0.95)),
+        url('watermarked_img_8740799443439861837.png');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent-pink));
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(4, 7, 17, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-btn {
+      display: none;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7.5rem 1.5rem 4rem;
+    }
+
+    .hero-grid {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-glow);
+      color: var(--primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(135deg, #ffffff 25%, #38bdf8 70%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typewriter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.08rem;
+      color: var(--emerald);
+      min-height: 1.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      padding: 0.78rem 1.55rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #040711;
+      box-shadow: 0 10px 25px -6px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(13, 20, 38, 0.75);
+      color: var(--text-main);
+      border: 1px solid var(--border-glow);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Terminal Card in Hero */
+    .terminal-card {
+      background: rgba(9, 14, 28, 0.9);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .terminal-bar {
+      background: rgba(30, 41, 59, 0.7);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .term-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .term-dots span:nth-child(1) { background: #ef4444; }
+    .term-dots span:nth-child(2) { background: #f59e0b; }
+    .term-dots span:nth-child(3) { background: #10b981; }
+
+    .term-title {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 1.35rem;
+      font-size: 0.83rem;
+      line-height: 1.75;
+    }
+
+    .t-key { color: var(--secondary); }
+    .t-str { color: var(--emerald); }
+    .t-num { color: var(--accent-pink); }
+    .t-cmt { color: #64748b; }
+
+    /* Metrics Strip */
+    .metrics-bar {
+      max-width: 1100px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      backdrop-filter: blur(14px);
+    }
+
+    .metric-item {
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .metric-item h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .metric-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    .section-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.4rem;
+      margin-bottom: 2.4rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.3s ease;
+    }
+
+    .section-block.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-block:hover {
+      border-color: var(--border-glow);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-glow);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* 1. About Me */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-copy p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .about-copy strong { color: var(--text-main); }
+
+    .profile-table {
+      background: rgba(4, 7, 17, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .p-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.88rem;
+    }
+
+    .p-row:last-child { border-bottom: none; }
+    .p-row span:first-child { color: var(--text-muted); }
+    .p-row span:last-child { color: var(--text-main); font-weight: 600; text-align: right; }
+
+    /* 2. Education */
+    .edu-timeline {
+      border-left: 2px solid var(--border-glow);
+      padding-left: 1.6rem;
+      margin-left: 0.4rem;
+    }
+
+    .edu-node {
+      position: relative;
+      margin-bottom: 1.4rem;
+    }
+
+    .edu-node:last-child { margin-bottom: 0; }
+
+    .edu-node::before {
+      content: '';
+      position: absolute;
+      left: -2.02rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .edu-node h3 {
+      font-size: 1.15rem;
+      margin: 0.2rem 0;
+    }
+
+    .edu-inst {
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-node p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* 3. Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-box {
+      background: rgba(4, 7, 17, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .skill-box h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* 4. Projects */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      background: rgba(4, 7, 17, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .proj-card {
+      background: rgba(4, 7, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--secondary);
+      margin-bottom: 0.45rem;
+      display: inline-block;
+    }
+
+    .proj-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .proj-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .proj-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .proj-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+    }
+
+    .proj-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .proj-link:hover { text-decoration: underline; }
+
+    /* 5. Achievements */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .ach-item {
+      background: rgba(4, 7, 17, 0.65);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+    }
+
+    .ach-item h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .ach-item p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* 6. Contact */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.8rem;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .c-card {
+      background: rgba(4, 7, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .c-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .c-val {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .c-val:hover { color: var(--primary); }
+
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-glow);
+      color: var(--primary);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #040711;
+    }
+
+    .contact-form {
+      background: rgba(4, 7, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-status {
+      font-size: 0.85rem;
+      color: var(--emerald);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      background: rgba(4, 7, 17, 0.92);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-layout, .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding-top: 1rem;
+        gap: 0.85rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-wrap { flex-wrap: wrap; }
+      .section-block { padding: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo">&lt;Shital<span>.dev</span>/&gt;</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="pill-badge">
+          <span class="dot-live"></span>
+          Google Student Ambassador &bull; Sapphire Tier (GID: 9501)
+        </div>
+        <h1>Shital Sharad Shelke</h1>
+        <div class="typewriter" id="typewriter"></div>
+        <p class="hero-summary">
+          Second-Year B.Tech Computer Engineering student at Zeal College of Engineering &amp; Research, Pune. Passionate about algorithmic problem-solving in C++, real-time web systems, and empowering student developer communities.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects &rarr;</a>
+          <a href="https://github.com/sheetalshelke224-prog" target="_blank" class="btn btn-ghost">GitHub Profile</a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+      </div>
+
+      <!-- Developer JSON Card -->
+      <div class="terminal-card">
+        <div class="terminal-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <span class="term-title">shital_profile.json</span>
+          <span></span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-cmt">// Student Developer Profile</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Shital Sharad Shelke"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"college"</span>: <span class="t-str">"ZCOER, Pune"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"branch"</span>: <span class="t-str">"Computer Engineering (SY)"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"rollNo"</span>: <span class="t-str">"CO2649"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"coreStack"</span>: [<span class="t-str">"C++"</span>, <span class="t-str">"Java"</span>, <span class="t-str">"DSA"</span>, <span class="t-str">"TypeScript"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"leadership"</span>: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Google Student Ambassador (Sapphire)"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Founder, The Powerhouse Club"</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"openToInternships"</span>: <span class="t-num">true</span></div>
+          <div>}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Metrics -->
+  <div class="metrics-bar">
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <h3>700+</h3>
+        <p>Students Onboarded to Gemini AI</p>
+      </div>
+      <div class="metric-item">
+        <h3>12+</h3>
+        <p>Sprint 0 Developer Sessions</p>
+      </div>
+      <div class="metric-item">
+        <h3>4+</h3>
+        <p>Public GitHub Repositories</p>
+      </div>
+      <div class="metric-item">
+        <h3>160+</h3>
+        <p>Professional LinkedIn Network</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. About Me -->
+    <section id="about" class="section-block">
+      <div class="sec-head">
+        <span class="sec-tag">01</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>
+            I am <strong>Shital Sharad Shelke</strong>, a Second-Year B.Tech Computer Engineering undergraduate at <strong>Zeal College of Engineering &amp; Research (ZCOER), Narhe, Pune</strong>. I focus on building a strong foundation in Data Structures &amp; Algorithms with C++, Object-Oriented Programming in Java, and modern web development.
+          </p>
+          <p>
+            As a <strong>Sapphire-tier Google Student Ambassador</strong> and Founder of <strong>The Powerhouse Club</strong>, I actively bridge academic learning with hands-on industry workflows by organizing workshops, leading the 12-session <strong>Sprint 0</strong> foundation series, and mentoring peers across Maharashtra through the <strong>Campus Connect Community</strong>.
+          </p>
+        </div>
+        <div class="profile-table">
+          <div class="p-row"><span>Full Name</span><span>Shital Sharad Shelke</span></div>
+          <div class="p-row"><span>Program</span><span>B.Tech Computer Engineering</span></div>
+          <div class="p-row"><span>Year &amp; Sem</span><span>S.Y. B.Tech (Semester – III)</span></div>
+          <div class="p-row"><span>Division / Roll</span><span>Div – F | CO2649</span></div>
+          <div class="p-row"><span>Location</span><span>Pune, Maharashtra, India</span></div>
+          <div class="p-row"><span>Target Role</span><span>Software Engineering Intern</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Education -->
+    <section id="education" class="section-block">
+      <div class="sec-head">
+        <span class="sec-tag">02</span>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-timeline">
+        <div class="edu-node">
+          <span class="edu-year">2025 – 2029 (Pursuing)</span>
+          <h3>Bachelor of Technology (B.Tech) – Computer Engineering</h3>
+          <div class="edu-inst">Zeal College of Engineering &amp; Research (ZCOER), Narhe, Pune</div>
+          <p>
+            Currently in Second Year (Semester – III), Division F (Roll No. CO2649). Key academic subjects include Data Structures &amp; Algorithms, Processor Architecture &amp; System Design, Discrete Mathematics, Object-Oriented Programming (Java), and Digital Literacy &amp; Applications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills -->
+    <section id="skills" class="section-block">
+      <div class="sec-head">
+        <span class="sec-tag">03</span>
+        <h2>Technical &amp; Professional Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>// Programming Languages</h3>
+          <div class="chip-wrap">
+            <span class="chip">C</span>
+            <span class="chip">C++ (STL)</span>
+            <span class="chip">Core Java</span>
+            <span class="chip">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>// Web &amp; Core CS</h3>
+          <div class="chip-wrap">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">Data Structures</span>
+            <span class="chip">Algorithms</span>
+            <span class="chip">OOP Architecture</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>// Developer Tools</h3>
+          <div class="chip-wrap">
+            <span class="chip">Git &amp; GitHub</span>
+            <span class="chip">VS Code</span>
+            <span class="chip">Linux Terminal</span>
+            <span class="chip">Google AI Studio</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>// Leadership &amp; Soft Skills</h3>
+          <div class="chip-wrap">
+            <span class="chip">Developer Advocacy</span>
+            <span class="chip">Technical Instruction</span>
+            <span class="chip">Event Anchoring</span>
+            <span class="chip">Community Building</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects & Internships -->
+    <section id="projects" class="section-block">
+      <div class="sec-head">
+        <span class="sec-tag">04</span>
+        <h2>Projects &amp; Technical Initiatives</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="all">All Work</button>
+        <button class="tab-btn" data-filter="web">Web Development</button>
+        <button class="tab-btn" data-filter="dsa">C++ &amp; DSA</button>
+        <button class="tab-btn" data-filter="curriculum">Curriculum &amp; Tools</button>
+      </div>
+      <div class="proj-grid">
+        <article class="proj-card" data-category="web">
+          <div>
+            <span class="proj-badge">REAL-TIME WEB APP</span>
+            <h3>CollabWrite</h3>
+            <p>A real-time collaborative document editor modeled after Google Docs that supports simultaneous multi-user editing and live document synchronization.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-tech">TypeScript &bull; Web</span>
+            <a href="https://github.com/sheetalshelke224-prog/CollabWrite" target="_blank" class="proj-link">View Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="proj-card" data-category="dsa">
+          <div>
+            <span class="proj-badge">DATA STRUCTURES ENGINE</span>
+            <h3>Friendora Social Prototype</h3>
+            <p>Console-based social networking engine built in C++ utilizing Binary Search Trees for user lookup, Adjacency-List Graphs for connections, and Stacks/Queues for activity feeds.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-tech">C++ &bull; BST &bull; Graphs</span>
+            <a href="https://github.com/sheetalshelke224-prog" target="_blank" class="proj-link">GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <article class="proj-card" data-category="curriculum">
+          <div>
+            <span class="proj-badge">DEVELOPER ORIENTATION</span>
+            <h3>Sprint 0 Developer Toolkit</h3>
+            <p>Designed and taught a 12-session hands-on foundation series for first-year Computer Engineering students covering terminal navigation, VS Code, compilation pipelines, and Git.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-tech">Git &bull; CLI &bull; VS Code</span>
+            <a href="https://github.com/sheetalshelke224-prog/sprint-0-developer-toolkit" target="_blank" class="proj-link">View Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="proj-card" data-category="web">
+          <div>
+            <span class="proj-badge">RESPONSIVE FRONTEND</span>
+            <h3>Flipkart &amp; Blinkit UI Clones</h3>
+            <p>Modern e-commerce storefront interfaces engineered with semantic HTML5 and responsive CSS3 grid layouts for seamless desktop and mobile viewing.</p>
+          </div>
+          <div class="proj-foot">
+            <span class="proj-tech">HTML5 &bull; CSS3</span>
+            <a href="https://github.com/sheetalshelke224-prog/Flipkart-Clone" target="_blank" class="proj-link">View Repo &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Certifications & Achievements -->
+    <section id="achievements" class="section-block">
+      <div class="sec-head">
+        <span class="sec-tag">05</span>
+        <h2>Certifications &amp; Achievements</h2>
+      </div>
+      <div class="ach-grid">
+        <div class="ach-item">
+          <h3>Google Student Ambassador (Sapphire Tier)</h3>
+          <p>GID 9501 &mdash; Conducted hybrid personal branding &amp; AI workshops for 100+ students and led Gemini AI onboarding for 700+ campus peers.</p>
+        </div>
+        <div class="ach-item">
+          <h3>Founder &amp; Lead &mdash; The Powerhouse Club</h3>
+          <p>Established and lead an institute-level technical club uniting students across engineering departments at ZCOER, Pune.</p>
+        </div>
+        <div class="ach-item">
+          <h3>Founder &mdash; Campus Connect Community</h3>
+          <p>Built and lead an inter-college student network connecting engineering learners and innovators across Maharashtra.</p>
+        </div>
+        <div class="ach-item">
+          <h3>Stage &amp; UI Operator &mdash; AI Prompt War 2026</h3>
+          <p>Anchored and coordinated ZCOER's live prompt engineering battle and vibe-coding technical showcase.</p>
+        </div>
+        <div class="ach-item">
+          <h3>Generative AI Engineering Mastermind</h3>
+          <p>Completed intensive hands-on training certification in Generative AI Engineering and Solopreneur workflows via Outskill (2026).</p>
+        </div>
+        <div class="ach-item">
+          <h3>Varithon 2026 Hackathon Participant</h3>
+          <p>Authored Stage 1 Problem Discovery Report and competed in the inter-collegiate hackathon hosted by MMCOE, Pune.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Information -->
+    <section id="contact" class="section-block">
+      <div class="sec-head">
+        <span class="sec-tag">06</span>
+        <h2>Contact Information</h2>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-cards">
+          <div class="c-card">
+            <div>
+              <span class="c-label">Email Address</span>
+              <a href="mailto:sheetalshelke224@gmail.com" class="c-val">sheetalshelke224@gmail.com</a>
+            </div>
+            <button class="copy-btn" onclick="copyText('sheetalshelke224@gmail.com', this)">Copy</button>
+          </div>
+          <div class="c-card">
+            <div>
+              <span class="c-label">Phone Number</span>
+              <a href="tel:+919699450740" class="c-val">+91 9699450740</a>
+            </div>
+            <button class="copy-btn" onclick="copyText('9699450740', this)">Copy</button>
+          </div>
+          <div class="c-card">
+            <div>
+              <span class="c-label">GitHub Portfolio</span>
+              <a href="https://github.com/sheetalshelke224-prog" target="_blank" class="c-val">github.com/sheetalshelke224-prog</a>
+            </div>
+            <button class="copy-btn" onclick="copyText('https://github.com/sheetalshelke224-prog', this)">Copy</button>
+          </div>
+          <div class="c-card">
+            <div>
+              <span class="c-label">Campus &amp; Location</span>
+              <span class="c-val">ZCOER, Narhe, Pune &ndash; 411041</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <input type="text" id="senderName" placeholder="Your Name" required />
+          <input type="email" id="senderEmail" placeholder="Your Email Address" required />
+          <textarea id="senderMsg" rows="4" placeholder="Write your message regarding internships, projects, or collaboration..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="justify-content:center; border:none;">Send Message &rarr;</button>
+          <span class="form-status" id="formStatus">Opening your email client with your message pre-filled...</span>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Shital Sharad Shelke &bull; S.Y. B.Tech Computer Engineering (Div F &bull; CO2649), ZCOER Pune</p>
+  </footer>
+
+  <script>
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = (scrollTop / height) * 100 + '%';
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Typewriter Effect
+    const titles = [
+      "> S.Y. Computer Engineering Student @ ZCOER",
+      "> Google Student Ambassador (Sapphire Tier)",
+      "> C++ & DSA Algorithmic Problem Solver",
+      "> Real-Time Full-Stack Web Developer"
+    ];
+    let tIdx = 0, cIdx = 0, isDeleting = false;
+    const typeEl = document.getElementById('typewriter');
+
+    function runTypewriter() {
+      const phrase = titles[tIdx];
+      typeEl.textContent = isDeleting
+        ? phrase.substring(0, cIdx--)
+        : phrase.substring(0, cIdx++);
+
+      let delay = isDeleting ? 30 : 55;
+      if (!isDeleting && cIdx === phrase.length + 1) {
+        delay = 1700;
+        isDeleting = true;
+      } else if (isDeleting && cIdx < 0) {
+        isDeleting = false;
+        tIdx = (tIdx + 1) % titles.length;
+        delay = 300;
+      }
+      setTimeout(runTypewriter, delay);
+    }
+    runTypewriter();
+
+    // Project Tabs Filter
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const projCards = document.querySelectorAll('.proj-card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const category = btn.dataset.filter;
+        projCards.forEach(card => {
+          card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Copy to Clipboard
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = original, 1500);
+    }
+
+    // Contact Form Mailto Handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('senderName').value);
+      const email = encodeURIComponent(document.getElementById('senderEmail').value);
+      const msg = encodeURIComponent(document.getElementById('senderMsg').value);
+      const status = document.getElementById('formStatus');
+      status.style.display = 'block';
+      window.location.href = `mailto:sheetalshelke224@gmail.com?subject=Portfolio%20Inquiry%20from%20${name}&body=From:%20${name}%20(${email})%0A%0A${msg}`;
+    });
+
+    // Scroll Reveal & Active Nav
+    const blocks = document.querySelectorAll('.section-block');
+    const anchors = document.querySelectorAll('.nav-links a');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          const id = entry.target.id;
+          anchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+        }
+      });
+    }, { threshold: 0.14 });
+    blocks.forEach(b => io.observe(b));
+  </script>
+</body>
+</html>
